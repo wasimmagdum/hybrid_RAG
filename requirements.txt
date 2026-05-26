@@ -1,0 +1,49 @@
+# Core RAG Framework - LangChain (Python 3.13 compatible)
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-openai>=0.1.0
+langchain-chroma>=0.1.2
+langgraph>=0.1.0
+
+# Vector Store
+chromadb>=0.4.24
+sentence-transformers>=2.3.0
+
+# Graph Processing
+networkx>=3.2.1
+# neo4j>=5.16.0  # Optional for advanced graph queries
+
+# NLP & Entity Extraction (Reduced - now LLM-driven)
+# Note: torch and transformers versions auto-selected for your Python version
+transformers>=4.36.0
+torch>=2.0.0
+
+# PDF Processing
+pypdf2>=3.0.0
+pdfplumber>=0.10.0
+python-docx>=1.1.0
+docling>=2.0.0  # Primary PDF parser with LLM heading classification
+
+# LLM Integrations
+openai>=1.0.0
+langchain-ollama>=0.0.3
+langchain-google-genai>=0.0.5  # For Google Gemini
+
+# UI Framework
+streamlit>=1.29.0
+pyvis>=0.3.2
+
+# Utilities
+python-dotenv>=1.0.0
+pandas>=2.0.0
+numpy>=1.24.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+tenacity>=8.2.0
+tqdm>=4.66.0
+requests>=2.31.0
+
+# Development (Optional)
+pytest>=7.4.0
+black>=23.0.0
+pylint>=3.0.0

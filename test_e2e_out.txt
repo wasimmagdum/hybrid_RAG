@@ -1,0 +1,115 @@
+====================================================================
+END-TO-END INTEGRATION AUDIT
+====================================================================
+  [PASS]  [L1a] Settings loaded from .env
+  [PASS]  [L1b] LLM provider = gemini
+  [PASS]  [L1c] Embedding model = BAAI/bge-large-en-v1.5
+           got: BAAI/bge-large-en-v1.5
+  [PASS]  [L1d] top_k_vector set
+           top_k_vector=10
+  [PASS]  [L1e] ChromaDB path configured
+           path=storage\chroma_db
+  [PASS]  [L1f] Graph DB path configured
+           path=storage\graph_db
+  [PASS]  [L2a] BGE embeddings dim = 1024
+           got dim=1024
+  [PASS]  [L2b] normalize_embeddings=True in encode_kwargs
+  [PASS]  [L3a] ChromaDB chunks = 46
+           expected >=40, got 46
+  [PASS]  [L3b] Metadata schema - required keys present
+           missing: set()  present: {'candidate_id', 'email', 'phone', 'total_years_experience', 'location', 'section', 'company', 'candidate_name', 'seniority', 'is_current', 'is_internship', 'resume_id', 'chunk_index', 'ingestion_date'}
+  [PASS]  [L3c] candidate_name populated
+           candidate_name='AJINKYA BHAMBRE'
+  [PASS]  [L3d] section field present
+           section='overview'
+  [PASS]  [L4a] Candidate nodes = 5
+           got: 5
+  [PASS]  [L4b] Skill nodes = 144
+           got: 144
+  [PASS]  [L4c] Domain nodes = 8
+           got: 8
+  [PASS]  [L4d] WORKS_IN_DOMAIN edges exist
+           got: 23
+  [PASS]  [L4e] HAS_SKILL edges exist
+           got: 208
+  [PASS]  [L4f] domain::generative_ai node in graph
+           all domain nodes: ['domain::generative_ai', 'domain::machine_learning', 'domain::cloud', 'domain::backend', 'domain::devops', 'domain::data_science', 'domain::frontend', 'domain::data_engineering']
+  [PASS]  [L4g] _normalise('C++') = 'cpp'
+  [PASS]  [L4h] _normalise('C#') = 'csharp'
+  [PASS]  [L4i] _normalise('.NET') = 'dotnet'
+  [PASS]  [L4j] _normalise('LangChain') = 'langchain'
+  [PASS]  [L5a] similarity_search_with_relevance_scores returns 3 docs
+  [PASS]  [L5b] Score is a float (score=0.7368)
+           type=<class 'float'>
+  [PASS]  [L5c] Score is NOT None
+  [PASS]  [L5d] Score threshold=0.02 filters negative-cosine docs
+           score=0.7368
+  [PASS]  [L6a] Domain generative_ai -> 4 candidates (>=3)
+           ['AJINKYA BHAMBRE', 'Alfiya Khan', 'SUMIT KOLEKAR', 'OMKAR MADALE']
+  [PASS]  [L6b] Domain machine_learning -> 4 candidates (>=3)
+           ['AJINKYA BHAMBRE', 'Atharva Amar Deshpande', 'SUMIT KOLEKAR', 'OMKAR MADALE']
+  [PASS]  [L6c] Skill Python -> 5 candidates (= 5)
+           ['AJINKYA BHAMBRE', 'Alfiya Khan', 'Atharva Amar Deshpande', 'SUMIT KOLEKAR', 'OMKAR MADALE']
+  [PASS]  [L6d] Skill LangChain -> 3 candidates (>=1)
+           ['AJINKYA BHAMBRE', 'SUMIT KOLEKAR', 'OMKAR MADALE']
+  [PASS]  [L6e] Ranked(Python + GenAI) -> 4 results (>=1)
+           ['OMKAR MADALE 1.25', 'AJINKYA BHAMBRE 1.15', 'SUMIT KOLEKAR 1.13', 'Alfiya Khan 1.13']
+  [PASS]  [L6f] Ranked scores are floats
+  [PASS]  [L7a] extraction_template contains 'generative_ai'
+           The extraction_template domain list must include generative_ai
+  [PASS]  [L7b] 'blockchain' removed from extraction_template
+           blockchain domain no longer in DOMAIN_SKILL_MAP - remove from prompt
+  [PASS]  [L7c] extraction_template contains 'machine_learning'
+  [PASS]  [L7d] extraction_template contains 'data_science'
+  [PASS]  [L8a] query_vector returns 'answer'
+  [PASS]  [L8b] query_vector source = 'vector'
+  [PASS]  [L8c] query_vector retrieved_docs present
+  [PASS]  [L8d] retrieved_docs non-empty
+           got 10 docs
+  [PASS]  [L8e] retrieved_docs[0] has 'score' (=0.6941)
+           keys: ['candidate', 'section', 'snippet', 'score']
+  [PASS]  [L8f] retrieved_docs[0] has 'candidate'
+  [PASS]  [L8g] retrieved_docs[0] has 'section'
+  [PASS]  [L8h] retrieved_docs[0] has 'snippet'
+  [PASS]  [L8i] query_vector graph_context = None
+  [PASS]  [L9a] query_graph returns 'answer'
+  [PASS]  [L9b] query_graph source = 'graph'
+  [PASS]  [L9c] query_graph graph_context present
+  [PASS]  [L9d] query_graph retrieved_docs = []
+           got: []
+  [PASS]  [L9e] graph_context not 'No graph matches found'
+           graph_context snippet: Graph search found 1 candidate(s) matching: skills=[generative AI, LLM]
+           
+           Candidate: Alfiya Khan
+           Match score: 0.63  (1/2 constraints satisfied)
+           Experience: 4.1 years
+           Current position: Sr. Associate, AI
+  [PASS]  [L10a] query_hybrid returns 'answer'
+  [PASS]  [L10b] query_hybrid source = 'hybrid'
+  [PASS]  [L10c] query_hybrid retrieved_docs non-empty
+           got 10 docs
+  [PASS]  [L10d] hybrid retrieved_docs[0] has score
+  [PASS]  [L10e] query_hybrid graph_context present
+  [PASS]  [L11a] IngestionWorkflow instantiates
+  [PASS]  [L11b] ingest_pdf_bytes method present
+  [PASS]  [L11c] ingest_resume method present
+  [PASS]  [L11d] workflow uses VectorIngestor
+  [PASS]  [L11e] workflow uses GraphIngestor
+  [PASS]  [L12-cert] SECTION_ICONS has 'certifications'
+  [PASS]  [L12-proj] SECTION_ICONS has 'projects'
+  [PASS]  [L12-educ] SECTION_ICONS has 'education'
+  [PASS]  [L12-work] SECTION_ICONS has 'work_experience'
+  [PASS]  [L12-skil] SECTION_ICONS has 'skills'
+  [PASS]  [L12-othe] SECTION_ICONS has 'other'
+  [PASS]  [L12-over] SECTION_ICONS has 'overview'
+  [PASS]  [L12-summ] SECTION_ICONS has 'summary'
+  [PASS]  [L12-awar] SECTION_ICONS has 'awards'
+  [PASS]  [L12-score] _render_sources uses 'score'
+  [PASS]  [L12-snippet] _render_sources uses 'snippet'
+  [PASS]  [L12-section] _render_sources uses 'section'
+  [PASS]  [L12-graph_ctx] app handles 'graph_context' key
+  [PASS]  [L12-mode] app calls query_vector/graph/hybrid
+
+====================================================================
+RESULT:  74/74 PASS  |  0 WARN  |  0 FAIL
+====================================================================
